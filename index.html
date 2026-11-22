@@ -133,10 +133,10 @@
 
     .gauge-wrapper { position: relative; width: 240px; height: 120px; margin: 10px auto 20px auto; }
     .gauge-svg { width: 100%; height: 100%; overflow: visible; }
-    .gauge-center-content { position: absolute; bottom: 2px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .gauge-pct { font-size: 38px; font-weight: 900; line-height: 1; color: var(--text-dark); }
-    .gauge-lbl { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 3px; }
-    .gauge-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .gauge-center-content { position: absolute; bottom: 0; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .gauge-pct { font-size: 28px; font-weight: 900; line-height: 1; color: var(--text-dark); }
+    .gauge-lbl { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+    .gauge-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-top: 5px; }
 
     .chal-cal-card { background: white; border: 1px solid var(--border-gray); border-radius: 20px; padding: 18px 14px; margin-top: 10px; }
     .chal-cal-header-title { font-size: 12px; font-weight: 800; letter-spacing: 0.5px; color: var(--text-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
@@ -476,7 +476,7 @@
     if (!appData.history) appData.history = [];
 
     let trackerActiveView = 'day';
-    let chalSubTab = 'active'; // 'active' | 'completed'
+    let chalSubTab = 'active';
     let selectedDate = new Date();
     let weekOffset = 0;
     let targetSingleDate = null;
@@ -518,7 +518,7 @@
       if(tab === 'challenges') renderChallenges();
     }
 
-    // --- Challenges Sub-Tab Switching (Active vs Completed) ---
+    // --- Challenges Sub-Tab Switching ---
     function setChalSubTab(sub) {
       chalSubTab = sub;
       document.getElementById('btn-chal-active').classList.toggle('active', sub === 'active');
@@ -761,7 +761,6 @@
         arcPath.style.strokeDashoffset = arcLen - (arcLen * (pct / 100));
       }
 
-      // Check Completion State (Has Day 30 arrived or passed?)
       const isFinished = todayObj >= eDate;
       document.getElementById('chal-status-title').innerText = isFinished ? 'CHALLENGE COMPLETED!' : 'CHALLENGE IN PROGRESS';
 
@@ -787,7 +786,6 @@
       const eDate = new Date(sDate);
       eDate.setDate(eDate.getDate() + 29);
 
-      // Snapshot logs so completed challenge card stays frozen forever
       const snapshot = {};
       for (let i = 0; i < 30; i++) {
         const d = new Date(sDate);
@@ -811,7 +809,6 @@
       appData.challenge = null;
       saveState();
 
-      // Switch to Completed tab to show off the trophy!
       setChalSubTab('completed');
     }
 
@@ -864,7 +861,7 @@
       });
     }
 
-    // --- Scorecard Review View (Sunnyside-style scorecard) ---
+    // --- Scorecard Review View ---
     function openHistoryDetail(id) {
       const item = appData.history.find(h => h.id === id);
       if (!item) return;
@@ -896,7 +893,6 @@
       const arcLen = 251.3;
       arc.style.strokeDashoffset = arcLen - (arcLen * (item.pct / 100));
 
-      // Build Review Grid
       const grid = document.getElementById('rev-chal-grid');
       grid.innerHTML = `
         <div class="chal-grid-dayname">M</div>
