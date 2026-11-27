@@ -135,6 +135,53 @@ body{background:var(--bg-page);color:var(--text-dark);padding-bottom:calc(var(--
 .modal-btn{flex:1;padding:12px;border-radius:12px;font-weight:700;font-size:14px;text-align:center;background:#e2e8f0}
 .modal-btn.primary{background:var(--primary-accent);color:#fff}
 .week-plan-row{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid #f1f5f9}
+.fast-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.streak-pill{background:#ecfdf5;color:#047857;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:800}
+.goal-pill{background:#fff;border:1.5px solid var(--border-gray);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:800;color:var(--primary-accent)}
+.fast-week{display:flex;gap:4px;margin-bottom:16px}
+.fday{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.day-badge.fmet{background:#10b981;color:#fff}
+.day-badge.fshort{background:#f59e0b;color:#fff}
+.day-badge.ftoday{border:2px solid var(--primary-accent)}
+.fast-ring-wrap{position:relative;width:260px;height:260px;margin:4px auto 14px}
+.fast-ring-svg{width:100%;height:100%}
+.fast-ring-svg circle{transition:stroke-dashoffset .4s ease}
+.fast-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.fast-label{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-muted)}
+.fast-time{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin:4px 0}
+.fast-sub{font-size:12px;font-weight:800;color:var(--primary-accent);letter-spacing:.5px}
+.fast-info{font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:16px;min-height:18px}
+.btn-fast{display:block;width:100%;text-align:center;background:#111827;color:#fff;font-size:17px;font-weight:800;padding:16px;border-radius:30px}
+.btn-fast.end{background:var(--primary-accent);box-shadow:0 4px 16px rgba(223,18,67,.3)}
+.fast-links{display:flex;justify-content:center;gap:18px;margin-top:14px}
+.fast-links .btn-small{margin:0}
+.fstats{display:flex;gap:10px;margin-bottom:14px}
+.fstat{flex:1;background:#fff;border:1px solid var(--border-gray);border-radius:18px;padding:12px 8px;text-align:center}
+.fstat b{display:block;font-size:20px;font-weight:900}
+.fstat span{font-size:11px;color:var(--text-muted);font-weight:700}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cal-title{font-size:18px;font-weight:800}
+.cal-sum{font-size:12px;color:var(--text-muted);font-weight:700;text-align:center;margin-bottom:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-cell{min-height:52px;font-size:11px;font-weight:700;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:3px;border-radius:10px}
+.cal-cell.today{color:var(--primary-accent);background:#fff1f2}
+.cal-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}
+.cal-dot.met{background:#10b981}
+.cal-dot.short{background:#f59e0b}
+.frow{width:100%;background:#fff;border:1px solid var(--border-gray);border-radius:16px;padding:12px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.frow b{font-size:15px;font-weight:800;display:block}
+.frow span{font-size:12px;color:var(--text-muted);font-weight:600}
+.fchip{font-size:12px;font-weight:800;padding:5px 11px;border-radius:14px}
+.fchip.met{background:#d1fae5;color:#047857}
+.fchip.short{background:#fef3c7;color:#b45309}
+.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.preset{border-radius:14px;padding:14px 6px;color:#fff;text-align:center;font-weight:800;font-size:20px}
+.preset small{display:block;font-size:11px;font-weight:600;opacity:.9}
+.preset.sel{outline:3px solid #111827;outline-offset:2px}
+.fast-field{display:block;text-align:left;font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:12px}
+.fast-field input{display:block;width:100%;margin-top:6px;padding:11px;font-size:16px;border:1.5px solid var(--border-gray);border-radius:12px;background:#fff;font-weight:700}
+.btn-del{display:block;margin:12px auto 0;color:#ef4444;font-size:13px;font-weight:700;text-decoration:underline}
+.fast-note{font-size:12px;color:var(--text-muted);text-align:center;margin:-4px 0 12px;min-height:16px}
 </style>
 </head>
 <body>
@@ -159,6 +206,17 @@ body{background:var(--bg-page);color:var(--text-dark);padding-bottom:calc(var(--
   <div class="view-toggle">
     <button class="toggle-btn active" id="btn-chal-active" data-act="sub" data-v="active">ACTIVE</button>
     <button class="toggle-btn" id="btn-chal-completed" data-act="sub" data-v="completed">COMPLETED</button>
+  </div>
+</div>
+
+<div id="header-fasting" class="header-bg" hidden>
+  <div class="top-bar">
+    <div class="logo-area"><span class="logo-dot">T</span> Fasting</div>
+    <div class="header-badges"><button class="header-badge" data-act="backup">💾 BACKUP</button></div>
+  </div>
+  <div class="view-toggle">
+    <button class="toggle-btn active" id="btn-fast-timer" data-act="fsub" data-v="timer">⏱ Timer</button>
+    <button class="toggle-btn" id="btn-fast-history" data-act="fsub" data-v="history">📅 History</button>
   </div>
 </div>
 
@@ -222,7 +280,42 @@ body{background:var(--bg-page);color:var(--text-dark);padding-bottom:calc(var(--
     </div>
   </div>
 
-  <div id="tab-challenges" hidden>
+  <div id="tab-fasting" hidden>
+  <div id="fast-timer">
+    <div class="fast-top">
+      <div class="streak-pill" id="fast-streak">🔥 0 day streak</div>
+      <button class="goal-pill" id="fast-goal-pill" data-act="fgoal">Goal 16h ✏️</button>
+    </div>
+    <div class="fast-week" id="fast-week"></div>
+    <div class="card">
+      <div class="fast-ring-wrap">
+        <svg class="fast-ring-svg" viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="104" fill="none" stroke="#f1f5f9" stroke-width="16"/>
+          <circle id="fast-ring" cx="120" cy="120" r="104" fill="none" stroke="#df1243" stroke-width="16" stroke-linecap="round" stroke-dasharray="653.45" stroke-dashoffset="653.45" transform="rotate(-90 120 120)"/>
+        </svg>
+        <div class="fast-center"><div class="fast-label" id="fast-label"></div><div class="fast-time" id="fast-time">00:00:00</div><div class="fast-sub" id="fast-sub"></div></div>
+      </div>
+      <div class="fast-info" id="fast-info"></div>
+      <div id="fast-actions"></div>
+    </div>
+  </div>
+  <div id="fast-history" hidden>
+    <div class="fstats" id="fh-stats"></div>
+    <div class="card" style="padding:18px 14px">
+      <div class="cal-head">
+        <button class="nav-arrow" data-act="fmonth" data-dir="-1" aria-label="Previous month">‹</button>
+        <div class="cal-title" id="fh-month"></div>
+        <button class="nav-arrow" data-act="fmonth" data-dir="1" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-sum" id="fh-sum"></div>
+      <div class="cal-grid" id="fh-grid"></div>
+    </div>
+    <div class="section-header"><div class="section-title">Recent fasts</div><button class="btn-update-plan" data-act="flog">+ Log past fast</button></div>
+    <div id="fh-list"></div>
+  </div>
+</div>
+
+<div id="tab-challenges" hidden>
     <div id="chal-sub-active">
       <div id="chal-selection">
         <h3 style="margin-bottom:16px;font-size:20px">Join a challenge today</h3>
@@ -279,8 +372,27 @@ body{background:var(--bg-page);color:var(--text-dark);padding-bottom:calc(var(--
 <nav class="bottom-nav">
   <button class="nav-tab active" id="nav-tracker" data-act="tab" data-v="tracker"><div class="nav-tab-icon">⚡</div>Tracker</button>
   <button class="nav-tab" id="nav-challenges" data-act="tab" data-v="challenges"><div class="nav-tab-icon">🏆</div>Challenges</button>
+  <button class="nav-tab" id="nav-fasting" data-act="tab" data-v="fasting"><div class="nav-tab-icon">⏳</div>Fasting</button>
 </nav>
 
+<div class="modal" id="goalModal" data-act="backdrop">
+  <div class="modal-box" style="max-height:90vh;overflow:auto">
+    <h3>Fast goal</h3>
+    <div class="preset-grid" id="presetGrid"></div>
+    <label class="fast-field">Custom goal (1–168 hours)<input type="number" inputmode="numeric" id="goalCustom" min="1" max="168"></label>
+    <div class="modal-actions"><button class="modal-btn" data-act="close">Cancel</button><button class="modal-btn primary" data-act="fcustom">Set custom</button></div>
+  </div>
+</div>
+<div class="modal" id="fastModal" data-act="backdrop">
+  <div class="modal-box" style="max-height:90vh;overflow:auto">
+    <h3 id="fastModalTitle"></h3>
+    <label class="fast-field">Start<input type="datetime-local" id="fastStart"></label>
+    <label class="fast-field" id="fastEndWrap">End<input type="datetime-local" id="fastEnd"></label>
+    <div class="fast-note" id="fastNote"></div>
+    <div class="modal-actions"><button class="modal-btn" data-act="close">Cancel</button><button class="modal-btn primary" data-act="fsave">Save</button></div>
+    <button class="btn-del" id="fastDelBtn" data-act="fdel" hidden>Delete this fast</button>
+  </div>
+</div>
 <div class="modal" id="singlePlanModal" data-act="backdrop">
   <div class="modal-box">
     <h3 id="singleModalTitle">Plan Target</h3>
@@ -332,6 +444,16 @@ function cleanMap(m) {
     for (const k in m) if (DATE_RE.test(k) && Number.isInteger(m[k]) && m[k] >= 0) r[k] = m[k];
   return r;
 }
+function normFast(f) {
+  f = f && typeof f === 'object' ? f : {};
+  const goal = g => (Number.isInteger(g) && g >= 1 && g <= 168 ? g : 16);
+  const ok = x => x && Number.isFinite(x.start) && Number.isFinite(x.end) && x.end > x.start;
+  const cur = f.current && Number.isFinite(f.current.start) ? { start: f.current.start, goal: goal(f.current.goal) } : null;
+  const hist = (Array.isArray(f.history) ? f.history : []).filter(ok)
+    .map(x => ({ id: Number.isFinite(x.id) ? x.id : x.start, start: x.start, end: x.end, goal: goal(x.goal) }))
+    .sort((a, b) => b.end - a.end);
+  return { goal: goal(f.goal), current: cur, history: hist };
+}
 function normalize(o) {
   o = o && typeof o === 'object' ? o : {};
   const c = o.challenge;
@@ -341,7 +463,8 @@ function normalize(o) {
     plans: cleanMap(o.plans),
     challenge: c && c.active && CH[c.type] && DATE_RE.test(c.startDate) ? { active: true, type: c.type, startDate: c.startDate } : null,
     history: Array.isArray(o.history) ? o.history.filter(h => h && CH[h.type] && DATE_RE.test(h.startDate) && h.logs && typeof h.logs === 'object') : [],
-    lastBackup: typeof o.lastBackup === 'string' && DATE_RE.test(o.lastBackup) ? o.lastBackup : null
+    lastBackup: typeof o.lastBackup === 'string' && DATE_RE.test(o.lastBackup) ? o.lastBackup : null,
+    fast: normFast(o.fast)
   };
 }
 function load() {
@@ -412,7 +535,8 @@ const actions = {
   hist: d => openDetail(+d.id),
   histback: closeDetail,
   backup: exportData,
-  restore: () => $('importFile').click()
+  restore: () => $('importFile').click(),
+  ...makeFastActions()
 };
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
@@ -429,7 +553,7 @@ document.addEventListener('visibilitychange', () => {
 
 function modify(delta, dateStr) {
   const key = dateStr || formatDate(selectedDate), cur = appData.logs[key];
-  if (cur === undefined) { if (delta < 0) return; appData.logs[key] = delta; }
+  if (cur === undefined) appData.logs[key] = 0; // first tap on an unlogged day records a dry day (0)
   else appData.logs[key] = Math.max(0, cur + delta);
   save(); renderTracker();
 }
@@ -438,9 +562,11 @@ function modify(delta, dateStr) {
 function renderAll() {
   const t = mainTab === 'tracker';
   $('nav-tracker').classList.toggle('active', t);
-  $('nav-challenges').classList.toggle('active', !t);
+  $('nav-challenges').classList.toggle('active', mainTab === 'challenges');
+  $('nav-fasting').classList.toggle('active', mainTab === 'fasting');
   $('tab-tracker').hidden = $('header-tracker').hidden = !t;
-  $('tab-challenges').hidden = $('header-challenges').hidden = t;
+  $('tab-challenges').hidden = $('header-challenges').hidden = mainTab !== 'challenges';
+  $('tab-fasting').hidden = $('header-fasting').hidden = mainTab !== 'fasting';
   $('view-day').hidden = trackerView !== 'day';
   $('view-week').hidden = trackerView !== 'week';
   $('btn-day').classList.toggle('active', trackerView === 'day');
@@ -449,12 +575,13 @@ function renderAll() {
   $('btn-chal-completed').classList.toggle('active', chalSub === 'completed');
   $('chal-sub-active').hidden = chalSub !== 'active';
   $('chal-sub-completed').hidden = chalSub !== 'completed';
-  if (t) renderTracker(); else renderChallenges();
+  if (mainTab === 'tracker') renderTracker(); else if (mainTab === 'challenges') renderChallenges(); else renderFasting();
+  if (mainTab !== 'fasting') stopTick();
 }
 
 function renderBanner() {
   const b = $('backup-banner');
-  const hasData = Object.keys(appData.logs).length > 0 || appData.history.length > 0;
+  const hasData = Object.keys(appData.logs).length > 0 || appData.history.length > 0 || appData.fast.history.length > 0;
   let days = null;
   if (appData.lastBackup) days = Math.round((today() - parseDate(appData.lastBackup)) / 864e5);
   const show = hasData && (days === null || days >= BACKUP_REMIND_DAYS);
@@ -674,7 +801,7 @@ function importData(e) {
       const p = JSON.parse(r.result);
       if (!p || typeof p !== 'object' || !(p.logs || p.plans || p.history)) throw new Error('shape');
       const n = normalize(p);
-      const msg = `Restore ${Object.keys(n.logs).length} logged days and ${n.history.length} trophies? This replaces ALL current data.`;
+      const msg = `Restore ${Object.keys(n.logs).length} logged days and ${n.history.length} trophies and ${n.fast.history.length} fasts? This replaces ALL current data.`;
       if (!confirm(msg)) return;
       appData = n; save(); renderAll();
       alert('Tempo data restored!');
@@ -682,6 +809,215 @@ function importData(e) {
   };
   r.onerror = () => alert('Could not read that file.');
   r.readAsText(file);
+}
+
+/* ---------- Fasting ---------- */
+const HOUR = 36e5, FC = 653.45;
+const PRESETS = [[13, '#5b0f8f'], [16, '#ff4d8d'], [18, '#0b5f33'], [20, '#fba72f'], [36, '#3d6bff']];
+let fastTimer = null, fastSub = 'timer', fastEdit = null;
+let fastMonth = (() => { const d = today(); return new Date(d.getFullYear(), d.getMonth(), 1, 12); })();
+
+const dayOf = ms => formatDate(new Date(ms));
+const hms = ms => { const s = Math.max(0, Math.floor(ms / 1e3)); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; };
+const fmtDur = ms => { const m = Math.round(ms / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
+const fmtT = ms => new Date(ms).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const toInput = ms => { const d = new Date(ms); return `${formatDate(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const fromInput = v => (v ? new Date(v).getTime() : NaN);
+const dur = f => f.end - f.start;
+const metGoal = f => dur(f) >= f.goal * HOUR;
+
+// A fast belongs to the day it ENDED on; if several, the longest one is shown.
+function fastsByDay() {
+  const m = {};
+  appData.fast.history.forEach(f => { const k = dayOf(f.end); if (!m[k] || dur(f) > dur(m[k])) m[k] = f; });
+  return m;
+}
+function streak() {
+  const m = fastsByDay(); let d = today();
+  const ok = x => m[x] && metGoal(m[x]);
+  if (!ok(formatDate(d))) d = addDays(d, -1);
+  let n = 0;
+  while (ok(formatDate(d))) { n++; d = addDays(d, -1); }
+  return n;
+}
+function pushFast(start, end, goal) {
+  appData.fast.history.push({ id: Date.now(), start, end, goal });
+  appData.fast.history.sort((a, b) => b.end - a.end);
+}
+function setGoal(h) {
+  appData.fast.goal = h;
+  if (appData.fast.current) appData.fast.current.goal = h;
+  save(); closeModals(); renderFasting();
+}
+function stopTick() { if (fastTimer) { clearInterval(fastTimer); fastTimer = null; } }
+
+function openFastModal(mode, id) {
+  fastEdit = { mode, id };
+  const now = Date.now(), c = appData.fast.current;
+  let s, e = null, title, showEnd = true, del = false;
+  if (mode === 'current') { if (!c) return; s = c.start; title = 'When did you start your fast?'; showEnd = false; }
+  else if (mode === 'new') { e = now; s = now - appData.fast.goal * HOUR; title = 'Log a past fast'; }
+  else {
+    const f = appData.fast.history.find(x => x.id === id); if (!f) return;
+    s = f.start; e = f.end; title = 'Edit fast'; del = true;
+  }
+  $('fastModalTitle').textContent = title;
+  $('fastStart').value = toInput(s);
+  $('fastEnd').value = e ? toInput(e) : '';
+  $('fastEndWrap').hidden = !showEnd;
+  $('fastDelBtn').hidden = !del;
+  updFastNote();
+  $('fastModal').classList.add('open');
+}
+function updFastNote() {
+  if (!fastEdit) return;
+  const s = fromInput($('fastStart').value);
+  const e = fastEdit.mode === 'current' ? Date.now() : fromInput($('fastEnd').value);
+  $('fastNote').textContent = Number.isFinite(s) && Number.isFinite(e) && e > s ? `You fasted for ${fmtDur(e - s)}.` : '';
+}
+['fastStart', 'fastEnd'].forEach(id => $(id).addEventListener('input', updFastNote));
+
+function makeFastActions() {
+  return {
+    fsub: d => { fastSub = d.v; renderAll(); },
+    fstart: () => { appData.fast.current = { start: Date.now(), goal: appData.fast.goal }; save(); renderFasting(); },
+    fend: () => {
+      const c = appData.fast.current; if (!c) return;
+      const now = Date.now();
+      if (now - c.start < c.goal * HOUR && !confirm(`You're at ${fmtDur(now - c.start)} of ${c.goal}h. End this fast anyway?`)) return;
+      pushFast(c.start, now, c.goal); appData.fast.current = null; save(); renderFasting();
+    },
+    fdiscard: () => {
+      if (!confirm('Discard this fast without saving it?')) return;
+      appData.fast.current = null; save(); renderFasting();
+    },
+    fgoal: () => {
+      const cur = appData.fast.current ? appData.fast.current.goal : appData.fast.goal;
+      $('presetGrid').innerHTML = PRESETS.map(([h, c]) =>
+        `<button class="preset ${h === cur ? 'sel' : ''}" style="background:${c}" data-act="fpreset" data-h="${h}">${h}<small>hours</small></button>`).join('');
+      $('goalCustom').value = cur;
+      $('goalModal').classList.add('open');
+    },
+    fpreset: d => setGoal(+d.h),
+    fcustom: () => {
+      const v = parseInt($('goalCustom').value, 10);
+      if (!(v >= 1 && v <= 168)) { alert('Enter a goal between 1 and 168 hours.'); return; }
+      setGoal(v);
+    },
+    fedit: () => openFastModal('current'),
+    flog: () => openFastModal('new'),
+    fopen: d => openFastModal('edit', +d.id),
+    fsave: () => {
+      if (!fastEdit) return;
+      const s = fromInput($('fastStart').value), now = Date.now();
+      if (!Number.isFinite(s)) return alert('Enter a start time.');
+      if (s > now + 6e4) return alert('Start time cannot be in the future.');
+      if (fastEdit.mode === 'current') { appData.fast.current.start = s; }
+      else {
+        const e = fromInput($('fastEnd').value);
+        if (!Number.isFinite(e) || e <= s) return alert('End time must be after the start time.');
+        if (e > now + 6e4) return alert('End time cannot be in the future.');
+        if (e - s > 14 * 24 * HOUR) return alert('That fast is longer than 14 days. Check the dates.');
+        if (fastEdit.mode === 'new') pushFast(s, e, appData.fast.goal);
+        else {
+          const f = appData.fast.history.find(x => x.id === fastEdit.id);
+          if (f) { f.start = s; f.end = e; }
+          appData.fast.history.sort((a, b) => b.end - a.end);
+        }
+      }
+      save(); closeModals(); renderFasting();
+    },
+    fdel: () => {
+      if (!fastEdit || !confirm('Delete this fast?')) return;
+      appData.fast.history = appData.fast.history.filter(x => x.id !== fastEdit.id);
+      save(); closeModals(); renderFasting();
+    },
+    fmonth: d => { fastMonth = new Date(fastMonth.getFullYear(), fastMonth.getMonth() + +d.dir, 1, 12); renderFasting(); }
+  };
+}
+
+function tick() {
+  const ring = $('fast-ring'); if (!ring) return;
+  const c = appData.fast.current;
+  if (c) {
+    const el = Date.now() - c.start, goalMs = c.goal * HOUR, p = Math.min(el / goalMs, 1);
+    $('fast-label').textContent = 'FASTING';
+    $('fast-time').textContent = hms(el);
+    $('fast-sub').textContent = el >= goalMs ? `GOAL REACHED ✓ +${fmtDur(el - goalMs)}` : `ELAPSED (${Math.floor(p * 100)}%)`;
+    ring.style.strokeDashoffset = FC * (1 - p);
+    ring.style.stroke = el >= goalMs ? '#10b981' : '#df1243';
+  } else {
+    const last = appData.fast.history.length ? appData.fast.history[0].end : 0;
+    $('fast-label').textContent = last ? 'SINCE LAST FAST' : 'READY TO FAST';
+    $('fast-time').textContent = hms(last ? Date.now() - last : 0);
+    $('fast-sub').textContent = `GOAL ${appData.fast.goal}H`;
+    ring.style.strokeDashoffset = FC;
+  }
+}
+
+function renderFastTimer() {
+  const F = appData.fast, c = F.current, byDay = fastsByDay(), todayStr = formatDate(today());
+  $('fast-streak').textContent = `🔥 ${streak()} day streak`;
+  $('fast-goal-pill').textContent = `Goal ${c ? c.goal : F.goal}h ✏️`;
+  const names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  $('fast-week').innerHTML = names.map((n, i) => {
+    const s = formatDate(addDays(getMonday(today()), i)), f = byDay[s];
+    let cls = 'day-badge', t = '-';
+    if (f) { cls += metGoal(f) ? ' fmet' : ' fshort'; t = Math.round(dur(f) / HOUR); }
+    if (s === todayStr) cls += ' ftoday';
+    return `<div class="fday"><div class="day-label">${n}</div><div class="${cls}">${t}</div></div>`;
+  }).join('');
+  const last = F.history[0];
+  $('fast-info').textContent = c
+    ? `Started ${fmtT(c.start)} · Goal at ${fmtT(c.start + c.goal * HOUR)}`
+    : last ? `Last fast: ${fmtDur(dur(last))} (ended ${fmtT(last.end)})` : 'Tap Start Fasting when you stop eating.';
+  $('fast-actions').innerHTML = c
+    ? `<button class="btn-fast end" data-act="fend">End Fast</button>
+       <div class="fast-links"><button class="btn-small ghost" data-act="fedit">Edit start time</button><button class="btn-small ghost" data-act="fdiscard">Discard</button></div>`
+    : `<button class="btn-fast" data-act="fstart">Start Fasting</button>
+       <div class="fast-links"><button class="btn-small ghost" data-act="flog">Log a past fast</button></div>`;
+  tick();
+}
+
+function renderFastHistory() {
+  const F = appData.fast, all = F.history;
+  const avg = all.length ? all.reduce((a, f) => a + dur(f), 0) / all.length : 0;
+  $('fh-stats').innerHTML =
+    `<div class="fstat"><b>${streak()}</b><span>Streak (days)</span></div>
+     <div class="fstat"><b>${all.length}</b><span>Total fasts</span></div>
+     <div class="fstat"><b>${all.length ? fmtDur(avg) : '–'}</b><span>Average</span></div>`;
+
+  const y = fastMonth.getFullYear(), mo = fastMonth.getMonth(), prefix = `${y}-${pad(mo + 1)}`;
+  const byDay = fastsByDay(), todayStr = formatDate(today());
+  const inMonth = all.filter(f => dayOf(f.end).startsWith(prefix));
+  const doneDays = Object.keys(byDay).filter(k => k.startsWith(prefix) && metGoal(byDay[k])).length;
+  const mAvg = inMonth.length ? inMonth.reduce((a, f) => a + dur(f), 0) / inMonth.length : 0;
+  $('fh-month').textContent = fastMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  $('fh-sum').textContent = `Goal met ${doneDays} days · ${inMonth.length} fasts · avg ${inMonth.length ? fmtDur(mAvg) : '–'}`;
+
+  const lead = (new Date(y, mo, 1, 12).getDay() + 6) % 7, nDays = new Date(y, mo + 1, 0).getDate();
+  let h = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<div class="chal-grid-dayname">${x}</div>`).join('') + '<div></div>'.repeat(lead);
+  for (let d = 1; d <= nDays; d++) {
+    const s = `${prefix}-${pad(d)}`, f = byDay[s];
+    const dot = f ? `<div class="cal-dot ${metGoal(f) ? 'met' : 'short'}">${Math.round(dur(f) / HOUR)}</div>` : '';
+    h += `<div class="cal-cell ${s === todayStr ? 'today' : ''}">${d}${dot}</div>`;
+  }
+  $('fh-grid').innerHTML = h;
+
+  $('fh-list').innerHTML = all.length ? all.slice(0, 20).map(f =>
+    `<button class="frow" data-act="fopen" data-id="${f.id}"><div><b>${fmtDur(dur(f))}</b><span>${fmtT(f.start)} → ${fmtT(f.end)} · goal ${f.goal}h</span></div>
+     <div class="fchip ${metGoal(f) ? 'met' : 'short'}">${metGoal(f) ? '✓ Goal met' : 'Short'}</div></button>`).join('')
+    : '<div class="card" style="padding:28px 20px"><div class="card-subtitle" style="margin:0">No fasts yet. Start one on the Timer tab, or log a past fast.</div></div>';
+}
+
+function renderFasting() {
+  renderBanner();
+  $('btn-fast-timer').classList.toggle('active', fastSub === 'timer');
+  $('btn-fast-history').classList.toggle('active', fastSub === 'history');
+  $('fast-timer').hidden = fastSub !== 'timer';
+  $('fast-history').hidden = fastSub !== 'history';
+  if (fastSub === 'timer') { renderFastTimer(); if (!fastTimer) fastTimer = setInterval(tick, 1000); }
+  else { renderFastHistory(); stopTick(); }
 }
 
 /* ---------- Init ---------- */
